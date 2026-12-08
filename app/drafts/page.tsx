@@ -24,7 +24,7 @@ export default async function DraftsPage() {
         select: { name: true },
       },
     },
-    orderBy: { id: "desc" },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
   });
 
   return (
