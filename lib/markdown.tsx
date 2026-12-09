@@ -71,10 +71,27 @@ function rehypeIframeAllowlist() {
   };
 }
 
+// Upgrade http:// image sources to https:// (runs before sanitize), since
+// many sites (e.g. ifengimg.com) serve images over both, and the schema only allows https.
+function rehypeUpgradeImgHttps() {
+  return (tree: HastNode) => {
+    const walk = (node: HastNode) => {
+      if (node.type === "element" && node.tagName === "img") {
+        const src = node.properties?.src;
+        if (typeof src === "string" && src.startsWith("http://")) {
+          node.properties!.src = "https://" + src.slice(7);
+        }
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
 export default function Markdown({ children }: { children: string }) {
   return (
     <ReactMarkdown
-      rehypePlugins={[rehypeRaw, [rehypeSanitize, schema], rehypeIframeAllowlist]}
+      rehypePlugins={[rehypeRaw, rehypeUpgradeImgHttps, [rehypeSanitize, schema], rehypeIframeAllowlist]}
     >
       {children}
     </ReactMarkdown>
