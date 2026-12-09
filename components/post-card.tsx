@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Markdown from "@/lib/markdown";
+import { makeExcerpt } from "@/lib/excerpt";
 
 export type PostCardData = {
   id: string;
@@ -11,11 +11,20 @@ export type PostCardData = {
 };
 
 export default function PostCard({ post }: { post: PostCardData }) {
+  const href = `/posts/${post.id}`;
+  const excerpt = makeExcerpt(post.content);
   return (
-    <Link className="post-card" href={`/posts/${post.id}`}>
-      <h2>{post.title}</h2>
+    <article className="post-card">
+      <h2>
+        <Link href={href}>{post.title}</Link>
+      </h2>
       <p className="meta">By {post.author?.name ?? "Unknown author"}</p>
-      {post.content ? <Markdown>{post.content}</Markdown> : null}
-    </Link>
+      {excerpt ? <p className="excerpt">{excerpt}</p> : null}
+      <p>
+        <Link className="read-more" href={href}>
+          Read more…
+        </Link>
+      </p>
+    </article>
   );
 }

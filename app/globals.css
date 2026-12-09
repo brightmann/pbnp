@@ -150,3 +150,17 @@ textarea {
   gap: 1rem;
   color: var(--muted);
 }
+
+.post-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-card .excerpt {
+  overflow-wrap: anywhere;
+}
+
+.post-card .read-more {
+  font-weight: 600;
+  text-decoration: underline;
+}
