@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "@/lib/markdown";
 import { deletePost, publishPost } from "@/app/actions";
@@ -36,6 +37,9 @@ export default async function PostPage({ params }: PostPageProps) {
       {post.content ? <Markdown>{post.content}</Markdown> : null}
       {postBelongsToUser ? (
         <div className="actions">
+          <Link className="button" href={`/posts/${post.id}/edit`}>
+            Edit
+          </Link>
           {!post.published ? (
             <form action={publishPost.bind(null, post.id)}>
               <button type="submit">Publish</button>

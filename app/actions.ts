@@ -80,3 +80,37 @@ export async function deletePost(id: string) {
   revalidatePath("/drafts");
   redirect("/");
 }
+
+export async function updatePost(id: string, formData: FormData) {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    redirect("/api/auth/authorize");
+  }
+
+  const post = await prisma.post.findUnique({
+    where: { id },
+    select: { authorId: true },
+  });
+
+  if (post?.authorId !== user.id) {
+    throw new Error("You can only edit your own posts.");
+  }
+
+  const title = String(formData.get("title") ?? "").trim();
+  const content = String(formData.get("content") ?? "").trim();
+
+  if (!title || !content) {
+    throw new Error("Title and content are required.");
+  }
+
+  await prisma.post.update({
+    where: { id },
+    data: { title, content },
+  });
+
+  revalidatePath("/");
+  revalidatePath(`/posts/${id}`);
+  revalidatePath("/drafts");
+  redirect(`/posts/${id}`);
+}
