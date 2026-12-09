@@ -105,6 +105,7 @@ async function syncUser(payload: VercelIdToken) {
 
 export async function GET(request: NextRequest) {
   try {
+    console.log("CALLBACK DEBUG url=" + request.url + " cookies=" + request.cookies.getAll().map((c) => c.name).join(","));
     const code = request.nextUrl.searchParams.get("code");
     const state = request.nextUrl.searchParams.get("state");
     const storedState = request.cookies.get("oauth_state")?.value;
