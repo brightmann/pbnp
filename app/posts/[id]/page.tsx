@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import ReactMarkdown from "react-markdown";
+import Markdown from "@/lib/markdown";
 import { deletePost, publishPost } from "@/app/actions";
 import { getCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -33,7 +33,7 @@ export default async function PostPage({ params }: PostPageProps) {
     <article className="panel">
       <h1>{title}</h1>
       <p className="meta">By {post.author?.name ?? "Unknown author"}</p>
-      <ReactMarkdown>{post.content}</ReactMarkdown>
+      {post.content ? <Markdown>{post.content}</Markdown> : null}
       {postBelongsToUser ? (
         <div className="actions">
           {!post.published ? (
