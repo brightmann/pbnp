@@ -28,6 +28,7 @@ export default async function PostPage({ params }: PostPageProps) {
   }
 
   const postBelongsToUser = user?.id === post.authorId;
+  if (!post.published && !postBelongsToUser) notFound();
   const title = post.published ? post.title : `${post.title} (Draft)`;
 
   return (
